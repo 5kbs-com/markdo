@@ -7,7 +7,6 @@
             content="width=device-width,initial-scale=1,viewport-fit=cover"
         />
         <link rel="preload" as="script" href="app.js" />
-        <link rel="modulepreload" href="feature-editor.js" fetchpriority="low" />
         <meta name="theme-color" content="#172331" />
         <meta name="color-scheme" content="light dark" />
         <meta
@@ -73,7 +72,7 @@
             </aside>
             <div id="workspace">
                 <div id="tabrow">
-                    <div id="tabs" role="tablist"></div>
+                    <div id="tabs" role="group" aria-label="Open documents"></div>
                     <div id="tabtools"></div>
                 </div>
                 <div id="findbar" hidden></div>
