@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://markdo.kio.run/sitemap.xml
