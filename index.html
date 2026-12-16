@@ -1,1 +1,80 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'sha256-9M6TCD473+TpLdPTn8NEBonCsDSHGilpa4r51c/a/0k='; script-src 'none'; base-uri 'none'; form-action 'none'"><title>Markdo Web | Coming soon</title><link rel="icon" href="/icon.svg"><style>*{box-sizing:border-box}body{margin:0;background:#f6f8fb;color:#142637;font:17px/1.6 system-ui,sans-serif}main{min-height:100vh;min-height:100svh;padding:64px 20px;text-align:center;display:grid;place-content:center;justify-items:center}svg{width:80px;height:80px}h1{font-size:clamp(36px,7vw,60px);letter-spacing:-.055em;line-height:1.12;margin:22px 0 0}p{margin:14px 0 28px;max-width:420px}a{color:inherit;text-underline-offset:4px}.app{border-radius:12px;padding:13px 23px;background:#ffac67;color:#152330;font-size:16px;font-weight:680;text-decoration:none}.app:hover{background:#ffc692}nav{margin-top:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:24px;font-size:14px}a:focus-visible{outline:3px solid currentColor;outline-offset:5px}@media(prefers-color-scheme:dark){body{background:#0c1925;color:#eef5fa}}</style></head><body><main><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><defs><linearGradient id="b" x2=".8" y2="1"><stop stop-color="#182b39"/><stop offset="1" stop-color="#0c1925"/></linearGradient><linearGradient id="m" x2="1" y2="1"><stop stop-color="#ffc27d"/><stop offset="1" stop-color="#f27624"/></linearGradient></defs><rect width="256" height="256" rx="58" fill="url(#b)"/><path d="M51 184V74a8 8 0 0 1 8-8h24l45 64 45-64h24a8 8 0 0 1 8 8v110h-32v-67l-39 53h-12l-39-53v67z" fill="url(#m)"/><path d="m187 198 18-18v18z" fill="#fff0dc"/></svg><h1>Markdo Web</h1><p><strong>Coming soon</strong><br>A browser version of Markdo is on the way.</p><a class="app" href="https://markdo-app.kio.run/">Markdo for Windows</a><nav><a href="/vi/">Tiếng Việt</a><a href="https://www.5kbs.com/donate">Donate</a></nav></main></body></html>
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width,initial-scale=1,viewport-fit=cover"
+        />
+        <meta name="theme-color" content="#172331" />
+        <meta name="color-scheme" content="light dark" />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+        />
+        <title>Markdo Web | Markdown Editor</title>
+        <meta name="author" content="Tada Bami" />
+        <meta name="publisher" content="5KBS" />
+        <meta name="application-name" content="Markdo Web" />
+        <meta name="description" content="Write and preview Markdown in your browser. Markdo Web saves drafts locally, works offline and exports to HTML, DOCX, PDF and images." />
+        <link rel="canonical" href="https://markdo.kio.run/" />
+        <link rel="author" href="https://www.5kbs.com/" />
+        <link rel="apple-touch-icon" href="markdo.png" />
+        <meta name="referrer" content="no-referrer" />
+        <link rel="icon" href="markdo.svg" />
+        <link rel="manifest" href="manifest.webmanifest" />
+        <link rel="stylesheet" href="app.css" />
+    </head>
+    <body>
+        <header>
+            <div class="brand"><img src="markdo.svg" alt="" />Markdo</div>
+            <nav id="menus" aria-label="Markdo"></nav>
+            <div class="space"></div>
+            <div id="actions"></div>
+        </header>
+        <div id="toolbar">
+            <div id="tools"></div>
+            <div id="modes"></div>
+        </div>
+        <main>
+            <aside id="sidebar">
+                <div id="sidehead"></div>
+                <div id="tree"></div>
+                <div id="sidefoot"></div>
+                <div id="sidegrip" class="grip"></div>
+            </aside>
+            <div id="workspace">
+                <div id="tabrow">
+                    <div id="tabs" role="tablist"></div>
+                    <div id="tabtools"></div>
+                </div>
+                <div id="findbar" hidden></div>
+                <div id="panes">
+                    <section id="source">
+                        <div class="panehead" id="sourcehead"></div>
+                        <div id="editor"></div>
+                    </section>
+                    <div
+                        id="splitter"
+                        class="grip"
+                        role="separator"
+                        tabindex="0"
+                        aria-label="Resize panes"
+                    ></div>
+                    <section id="render">
+                        <div class="panehead" id="previewhead"></div>
+                        <div id="scroll">
+                            <article id="preview" class="prose"></article>
+                        </div>
+                    </section>
+                    <section id="visual" hidden><div id="rich"></div></section>
+                </div>
+            </div>
+        </main>
+        <footer id="status"></footer>
+        <div id="popup" hidden></div>
+        <dialog id="dialog"></dialog>
+        <div id="toast" role="status" hidden></div>
+        <script src="app.js" defer></script>
+    </body>
+</html>

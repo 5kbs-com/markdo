@@ -1,0 +1,47 @@
+{
+  "id": "./",
+  "name": "Markdo Web",
+  "description": "Markdown editor with live preview and offline drafts by Tada Bami · 5KBS",
+  "short_name": "Markdo",
+  "display": "standalone",
+  "start_url": "./",
+  "scope": "./",
+  "theme_color": "#172331",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "markdo.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "markdo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "text/markdown": [
+          ".md",
+          ".markdown"
+        ],
+        "text/plain": [
+          ".txt"
+        ]
+      },
+      "icons": [
+        {
+          "src": "markdo-document.png",
+          "type": "image/png",
+          "sizes": "256x256"
+        }
+      ]
+    }
+  ],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  }
+}
