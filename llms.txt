@@ -1,0 +1,16 @@
+# Markdo Web
+
+> An online Markdown editor with live preview, local drafts and offline support.
+
+The editor stores drafts locally in the current browser. Use Save for a separate file copy. The language selector changes only the interface. It does not share documents.
+
+## Pages
+
+- [Home](https://markdo.kio.run/)
+- [Trang chủ](https://markdo.kio.run/vi/)
+
+## Resources
+
+- [Site map](https://markdo.kio.run/sitemap.xml)
+- [Markdo Web language settings](https://markdo.kio.run/skills/markdo-editor/SKILL.md)
+- [5KBS](https://www.5kbs.com/)

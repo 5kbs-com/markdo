@@ -6,17 +6,39 @@
             name="viewport"
             content="width=device-width,initial-scale=1,viewport-fit=cover"
         />
+        <link rel="preload" as="script" href="app.js" />
+        <link rel="modulepreload" href="feature-editor.js" fetchpriority="low" />
         <meta name="theme-color" content="#172331" />
         <meta name="color-scheme" content="light dark" />
         <meta
             http-equiv="Content-Security-Policy"
             content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
         />
-        <title>Markdo Web | Markdown Editor</title>
+        <title>Markdo Web | Online Markdown Editor</title>
         <meta name="author" content="Tada Bami" />
         <meta name="publisher" content="5KBS" />
         <meta name="application-name" content="Markdo Web" />
-        <meta name="description" content="Write and preview Markdown in your browser. Markdo Web saves drafts locally, works offline and exports to HTML, DOCX, PDF and images." />
+        <meta name="description" content="Write and preview Markdown in your browser. Save drafts locally, work offline, and export to HTML, DOCX, PDF or images." />
+        <meta name="robots" content="index,follow,max-image-preview:large" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Markdo Web" />
+        <meta property="og:title" content="Markdo Web | Online Markdown Editor" />
+        <meta property="og:description" content="Write and preview Markdown in your browser. Save drafts locally, work offline, and export to HTML, DOCX, PDF or images." />
+        <meta property="og:url" content="https://markdo.kio.run/" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:locale:alternate" content="vi_VN" />
+        <meta property="og:image" content="https://markdo.kio.run/og.png" />
+        <meta property="og:image:secure_url" content="https://markdo.kio.run/og.png" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Markdo Web, online Markdown editor with live preview" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Markdo Web | Online Markdown Editor" />
+        <meta name="twitter:description" content="Write and preview Markdown in your browser. Save drafts locally, work offline, and export to HTML, DOCX, PDF or images." />
+        <meta name="twitter:image" content="https://markdo.kio.run/og.png" />
+        <meta name="twitter:image:alt" content="Markdo Web, online Markdown editor with live preview" />
+        <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://markdo.kio.run/#publisher","name":"5KBS","url":"https://www.5kbs.com/"},{"@type":"WebSite","@id":"https://markdo.kio.run/#website","name":"Markdo Web","url":"https://markdo.kio.run/","publisher":{"@id":"https://markdo.kio.run/#publisher"},"inLanguage":["en","vi"]},{"@type":"WebPage","@id":"https://markdo.kio.run/#webpage","name":"Markdo Web | Online Markdown Editor","url":"https://markdo.kio.run/","isPartOf":{"@id":"https://markdo.kio.run/#website"},"description":"Write and preview Markdown in your browser. Save drafts locally, work offline, and export to HTML, DOCX, PDF or images.","primaryImageOfPage":{"@type":"ImageObject","url":"https://markdo.kio.run/og.png","width":1200,"height":630},"mainEntity":{"@id":"https://markdo.kio.run/#editor"},"inLanguage":["en","vi"]},{"@type":"WebApplication","@id":"https://markdo.kio.run/#editor","name":"Markdo Web","url":"https://markdo.kio.run/","description":"Write and preview Markdown in your browser. Save drafts locally, work offline, and export to HTML, DOCX, PDF or images.","image":"https://markdo.kio.run/og.png","operatingSystem":"Web","applicationCategory":"ProductivityApplication","softwareVersion":"1.0.1","browserRequirements":"Requires JavaScript and a modern browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"author":{"@type":"Person","name":"Tada Bami"},"publisher":{"@id":"https://markdo.kio.run/#publisher"},"featureList":["Markdown editing","Live preview","Offline drafts","Document export"]}]}</script>
         <link rel="canonical" href="https://markdo.kio.run/" />
         <link rel="author" href="https://www.5kbs.com/" />
         <link rel="apple-touch-icon" href="markdo.png" />
@@ -27,9 +49,15 @@
     </head>
     <body>
         <header>
-            <div class="brand"><img src="markdo.svg" alt="" />Markdo</div>
+            <div class="brand"><img src="markdo.svg" width="32" height="32" alt="" /><span>Markdo</span></div>
             <nav id="menus" aria-label="Markdo"></nav>
             <div class="space"></div>
+            <form id="locale" aria-label="Language" toolname="set_markdo_language" tooldescription="Switch the Markdo Web interface language to English or Vietnamese without changing any documents.">
+                <select name="language" aria-label="Language" toolparamdescription="Choose en for English or vi for Vietnamese." required>
+                    <option value="en" aria-label="English">EN</option>
+                    <option value="vi" aria-label="Tiếng Việt">VI</option>
+                </select>
+            </form>
             <div id="actions"></div>
         </header>
         <div id="toolbar">
@@ -49,7 +77,7 @@
                     <div id="tabtools"></div>
                 </div>
                 <div id="findbar" hidden></div>
-                <div id="panes">
+                <div id="panes" class="split">
                     <section id="source">
                         <div class="panehead" id="sourcehead"></div>
                         <div id="editor"></div>
@@ -57,7 +85,7 @@
                     <div
                         id="splitter"
                         class="grip"
-                        role="separator"
+                        role="separator" aria-valuemin="20" aria-valuemax="80" aria-valuenow="50" aria-orientation="vertical"
                         tabindex="0"
                         aria-label="Resize panes"
                     ></div>

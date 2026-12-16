@@ -1,4 +1,4 @@
-const release={"version":"1.0.1","revision":"d6689b3b78ef","published":"2026-12-16T10:35:21.848Z","size":10337977,"sha256":"5595cbb1c2803cc01d4c394c3aa7074c3ce5cc4cc0e4f5bd18f0117d06cf516a"}, integrity={"markdo-document.png":"sha256-l/gS9FEIP9cFCw/K2PCAIDJCytBrdi7jZilzKPd3A0I=","index.html":"sha256-iNfRod4rU4pBgcSqNBAoxAGYEuadpOJQkJQBVR5LXm8=","app.js":"sha256-VZXLscKAPMAdTDlMOqcHTDzlzEzA5PW9GPARfQbPUWo=","app.css":"sha256-k00NmcOGSeeHnjlIbzFeTNtpm1BfrR+sYdyvfypF9Nw=","markdo.svg":"sha256-ImU14ZE4K3BvSij6ikVuc8MEVFDWmBhLHroEa1hWCSE=","markdo.png":"sha256-sXtvdJCc9cYRPuAqc/IAnpPHj4+Ggx+PwVO4WYQ84+w=","manifest.webmanifest":"sha256-C4f7iKx/ysIaEPKrkBTXPSoqqUXP17m3UIR4TF55fJQ=","licenses.txt":"sha256-rn0ZxVhLaw1vZI72GMfFPZDH1CzZrjRzGuht32afNDY="};
+const release={"version":"1.0.1","revision":"c46e96ca1c77","published":"2026-12-16T13:24:42.112Z","size":10258499,"sha256":"616fb5da264b6f8cc764b80aabc10c8c0e23d9a48ffdf2433eb170330a28f036"}, integrity={"markdo-document.png":"sha256-l/gS9FEIP9cFCw/K2PCAIDJCytBrdi7jZilzKPd3A0I=","index.html":"sha256-aV1MEMb4csqQK2GU5XbsJI65fPBqmgAII4iLWEMfh4c=","app.js":"sha256-YW+12iZLb4zHZLgKq8EMjA4j2aSP/fJDPrFwMwoo8DY=","app.css":"sha256-QMZugHl8lB4+Z9WwrxXj/v8S/SIn/6Ms1AB7LM2UOT8=","markdo.svg":"sha256-ImU14ZE4K3BvSij6ikVuc8MEVFDWmBhLHroEa1hWCSE=","markdo.png":"sha256-sXtvdJCc9cYRPuAqc/IAnpPHj4+Ggx+PwVO4WYQ84+w=","manifest.webmanifest":"sha256-C4f7iKx/ysIaEPKrkBTXPSoqqUXP17m3UIR4TF55fJQ=","licenses.txt":"sha256-6s9s5PXynIQ1sGiW0NbpTzkyT4jKEnUty5raRnSO/ck=","feature-code.css":"sha256-nlTQE8qNtXsqCBCbwc6lSDCOio8ebsGzDdsDGpcQlPE=","feature-code.js":"sha256-8CvvSAek1q4sUdvxt+Ksg7aTpU0b8yGVQ0urHVWcgXs=","feature-diagram.js":"sha256-0ff4nPSoMzZn9wOVNfHrXF/DQklutXzVzQAAI55f4yk=","feature-editor.js":"sha256-Vq23cMCe0KTbMdCiN4MOvkMY7kJ8ikVUIRy6lJoJm1k=","feature-images.js":"sha256-0WflBGYw9H3vWo6EWOuks5DgVJ4I8l/o8TmIG8c0Rqg=","feature-math.css":"sha256-1voOfqam90EgebHhSCPgv3DqpoY7Grfqhg8V8lwdZOE=","feature-math.js":"sha256-Bp2iqG9f/eZ8eBd4DkK3orQqoAlx/MxVawA33aLg1sE=","feature-preview.js":"sha256-ShwaF29Ng+aqyaERWEqToLQVmZ5RwjW3/M3jWUiCZTg=","feature-visual.css":"sha256-Mzk0rGbRmyMuY2kTTTxmm8BBDNOuiIJjiFhj9h3kmRI=","feature-visual.js":"sha256-DQi5YAHTLbbPaQZW+afMr5lh430r0aoxGDeu5uKns6Y="};
 const resources = Object.keys(integrity);
 const prefix = "markdo-" + self.registration.scope + "-",
     cacheName = prefix + release.revision;
@@ -8,7 +8,10 @@ self.addEventListener("install", (event) =>
             const cache = await caches.open(cacheName);
             let loaded = 0;
             try {
-                for (const file of resources) {
+                const queue = [...resources];
+                async function cacheFiles() {
+                while (queue.length) {
+                    const file = queue.shift();
                     const response = await fetch(file, {
                         cache: "reload",
                         integrity: integrity[file],
@@ -26,6 +29,8 @@ self.addEventListener("install", (event) =>
                             total: release.size,
                         });
                 }
+                }
+                await Promise.all([cacheFiles(), cacheFiles(), cacheFiles()]);
             } catch (e) {
                 await caches.delete(cacheName);
                 throw e;
